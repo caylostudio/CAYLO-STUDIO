@@ -107,14 +107,14 @@ function ReelsSlider() {
       <div className="overflow-hidden">
         <motion.div
           className="flex gap-3"
-          animate={{ x: `calc(-${offset} * (100% / ${visible} + 3px))` }}
+          animate={{ x: `calc(-${offset} * (100% / ${visible} + ${12 / visible}px))` }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
         >
           {REELS.map((reel, index) => (
             <div
               key={reel.id}
               className="flex-shrink-0"
-              style={{ width: `calc(${100 / visible}% - ${(visible - 1) * 3 / visible}px)` }}
+              style={{ width: `calc(${100 / visible}% - ${(visible - 1) * 12 / visible}px)` }}
             >
               <AutoPlayReelCard
                 src={reel.src}

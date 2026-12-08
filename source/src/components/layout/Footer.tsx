@@ -95,7 +95,7 @@ export default function Footer() {
               <h4 className="text-sm font-semibold tracking-wider text-white mb-4">CONTACT</h4>
               <ul className="space-y-3 text-sm text-white/50">
                 <li>
-                  <a href="mailto:caylo.studio.hq@gmail.com" className="hover:text-white transition-colors">
+                  <a href="mailto:caylo.studio.hq@gmail.com" className="break-all hover:text-white transition-colors">
                     caylo.studio.hq@gmail.com
                   </a>
                 </li>
