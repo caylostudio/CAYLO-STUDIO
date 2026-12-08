@@ -176,6 +176,25 @@ export default function Home() {
   const [heroMuted, setHeroMuted] = useState(true);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
 
+  const selectHeroVideo = (index: number) => {
+    setHeroVideoIndex(index);
+    setHeroMuted(true);
+  };
+
+  useEffect(() => {
+    const el = heroVideoRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.play().catch(() => {});
+      } else {
+        el.pause();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [heroVideoIndex]);
+
   const toggleHeroMute = () => {
     const v = heroVideoRef.current;
     if (!v) return;
@@ -234,10 +253,10 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative h-screen w-full overflow-hidden"
+        className="relative min-h-screen w-full overflow-hidden"
         style={{ clipPath: 'ellipse(120% 92% at 50% 0%)' }}
       >
-        {/* Background Video — desktop only */}
+        {/* Background Video */}
         <div className="absolute inset-0 z-0">
           <>
             <>
@@ -250,7 +269,7 @@ export default function Home() {
                 playsInline
                 preload="auto"
                 loop={heroVideoIndex === 1}
-                onEnded={() => setHeroVideoIndex(1)}
+                onEnded={() => selectHeroVideo(1)}
                 className="absolute inset-0 w-full h-full"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
               >
@@ -267,7 +286,7 @@ export default function Home() {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+        <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center">
           <motion.span
             className="text-sm tracking-[0.4em] uppercase mb-4"
             style={{ color: '#0be3c5' }}
@@ -368,7 +387,7 @@ export default function Home() {
               {[0, 1].map(i => (
                 <button
                   key={i}
-                  onClick={() => setHeroVideoIndex(i)}
+                  onClick={() => selectHeroVideo(i)}
                   style={{
                     width: heroVideoIndex === i ? '28px' : '8px',
                     height: '8px',
