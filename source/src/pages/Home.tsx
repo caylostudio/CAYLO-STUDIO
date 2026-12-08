@@ -177,6 +177,7 @@ export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
 
   const selectHeroVideo = (index: number) => {
+    if (index === heroVideoIndex) return;
     setHeroVideoIndex(index);
     setHeroMuted(true);
   };
