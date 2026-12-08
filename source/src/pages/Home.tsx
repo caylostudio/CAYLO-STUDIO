@@ -499,9 +499,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1, delay: index * 0.3, ease: 'easeInOut' }}
-                  onClick={() => handleVideoClick(video.videoId)}
+                  onClick={() => handleVideoClick(`work-${video.videoId}`)}
                 >
-                  {playingVideo === video.videoId ? (
+                  {playingVideo === `work-${video.videoId}` ? (
                     <div className="relative aspect-video">
                       <iframe
                         src={`${video.embedUrl}&autoplay=1`}
@@ -618,10 +618,10 @@ export default function Home() {
                   key={vid}
                   className="relative overflow-hidden rounded-2xl flex-1 cursor-pointer group"
                   style={{ boxShadow: '0 0 30px rgba(11,227,197,0.25)' }}
-                  onClick={() => handleVideoClick(vid)}
+                  onClick={() => handleVideoClick(`showcase-${vid}`)}
                 >
                   <div className="aspect-video bg-black">
-                    {playingVideo === vid ? (
+                    {playingVideo === `showcase-${vid}` ? (
                       <>
                         <iframe
                           src={`https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1`}
@@ -767,9 +767,9 @@ export default function Home() {
                 { vid: 'r8TIJZIcTAo', thumb: 'https://img.youtube.com/vi/r8TIJZIcTAo/maxresdefault.jpg' },
                 { vid: 'j5PLh659OH4', thumb: 'https://img.youtube.com/vi/j5PLh659OH4/maxresdefault.jpg' },
               ].map(({ vid, thumb }) => (
-                <div key={vid} className="relative overflow-hidden rounded-2xl flex-1 cursor-pointer group" style={{ boxShadow: '0 0 30px rgba(11,227,197,0.25)' }} onClick={() => handleVideoClick(vid)}>
+                <div key={vid} className="relative overflow-hidden rounded-2xl flex-1 cursor-pointer group" style={{ boxShadow: '0 0 30px rgba(11,227,197,0.25)' }} onClick={() => handleVideoClick(`vfx-${vid}`)}>
                   <div className="aspect-video bg-black">
-                    {playingVideo === vid ? (
+                    {playingVideo === `vfx-${vid}` ? (
                       <><iframe src={`https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1`} title="VFX" className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
                         <button onClick={e => { e.stopPropagation(); setPlayingVideo(null); }} className="absolute top-2 right-2 p-2 bg-black/60 hover:bg-black/80 rounded-lg backdrop-blur-sm transition-colors z-10"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-white"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button></>
                     ) : (
@@ -803,8 +803,8 @@ export default function Home() {
               { id: 'NzaWHgXC9mM', title: 'KTM Commercial' },
               { id: 'dQw4w9WgXcQ', title: 'YouTube Edit Reel' },
             ].map((video, index) => (
-              <motion.div key={video.id} className="group relative overflow-hidden bg-black cursor-pointer" initial={{ opacity: 0, y: 98 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: index * 0.3, ease: 'easeInOut' }} onClick={() => handleVideoClick(video.id)}>
-                {playingVideo === video.id ? (
+              <motion.div key={video.id} className="group relative overflow-hidden bg-black cursor-pointer" initial={{ opacity: 0, y: 98 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: index * 0.3, ease: 'easeInOut' }} onClick={() => handleVideoClick(`youtube-${video.id}`)}>
+                {playingVideo === `youtube-${video.id}` ? (
                   <div className="relative aspect-video">
                     <iframe src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`} title={video.title} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
                     <button onClick={e => { e.stopPropagation(); setPlayingVideo(null); }} className="absolute top-2 right-2 p-2 bg-black/60 hover:bg-black/80 rounded-lg backdrop-blur-sm transition-colors z-10"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-white"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
@@ -848,9 +848,9 @@ export default function Home() {
                 { vid: '8OlMw3zEODg', thumb: 'https://img.youtube.com/vi/8OlMw3zEODg/maxresdefault.jpg' },
                 { vid: '5A_1AoiVNNs', thumb: 'https://img.youtube.com/vi/5A_1AoiVNNs/mqdefault.jpg' },
               ].map(({ vid, thumb }) => (
-                <div key={vid} className="relative overflow-hidden rounded-2xl flex-1 cursor-pointer group" style={{ boxShadow: '0 0 30px rgba(11,227,197,0.25)' }} onClick={() => handleVideoClick(vid)}>
+                <div key={vid} className="relative overflow-hidden rounded-2xl flex-1 cursor-pointer group" style={{ boxShadow: '0 0 30px rgba(11,227,197,0.25)' }} onClick={() => handleVideoClick(`app-${vid}`)}>
                   <div className="aspect-video bg-black">
-                    {playingVideo === vid ? (
+                    {playingVideo === `app-${vid}` ? (
                       <><iframe src={`https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1`} title="App Experience" className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
                         <button onClick={e => { e.stopPropagation(); setPlayingVideo(null); }} className="absolute top-2 right-2 p-2 bg-black/60 hover:bg-black/80 rounded-lg backdrop-blur-sm transition-colors z-10"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-white"><path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button></>
                     ) : (
